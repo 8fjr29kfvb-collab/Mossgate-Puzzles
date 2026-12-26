@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Chrome diagnostics
+        run: |
+          echo "HOME=$HOME"
+          ls -ld "$HOME" "$HOME/.cache" "$HOME/.config" /tmp || true
+          command -v google-chrome && google-chrome --version || true
+          command -v google-chrome-stable && google-chrome-stable --version || true
+          command -v chromium && chromium --version || true
+          ls -l "$(command -v google-chrome || true)" /opt/google/chrome/chrome || true
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build

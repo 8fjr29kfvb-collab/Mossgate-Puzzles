@@ -27,6 +27,13 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Chrome diagnostics
+        run: |
+          echo "HOME=$HOME"
+          ls -ld "$HOME" "$HOME/.cache" "$HOME/.config" /tmp || true
+          command -v google-chrome && google-chrome --version || true
+          command -v google-chrome-stable && google-chrome-stable --version || true
+          ls -l "$(command -v google-chrome || true)" /opt/google/chrome/chrome || true
       - name: Test
         run: npm test
       - name: Build
