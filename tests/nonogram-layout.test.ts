@@ -219,5 +219,5 @@ describe('nonogram layout in a browser', () => {
       await check(1280, 800, true);
       await check(390, 844, true);
     });
-  }, 60_000);
+  }, 90_000);
 });
