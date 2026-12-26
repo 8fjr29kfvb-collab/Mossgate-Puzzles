@@ -64,12 +64,10 @@ The save key is `mossgate-puzzles-v1`. The document version is 2: a map of date 
 
 ## Visit counter
 
-`src/counter.ts` exports `visitCounter.enabled`, which is `false`. Leave it false.
-
-To enable a cookie-free [GoatCounter](https://www.goatcounter.com/) later, set `enabled` to `true` and `src` to the site count URL (`https://<code>.goatcounter.com/count`). The play page will then load `https://gc.zgo.at/count.js`. While the flag is false, that script is not added and no counter request is made.
+`src/counter.ts` exports `visitCounter.enabled`, which is `true`, and `visitCounter.src`, which is `https://mossgate.goatcounter.com/count`. The play page loads cookie-free [GoatCounter](https://www.goatcounter.com/) from `https://gc.zgo.at/count.js`, with `data-goatcounter` set to that count URL. The home page does not load the counter. GoatCounter does not use cookies. There are no ads or other third-party scripts.
 
 ## Privacy
 
-No accounts, ads, payments, cookies, or third-party trackers. Puzzle generation and the timer run on the device. The landing page does not include a form or a store link.
+No accounts, ads, payments, or cookies. The play page uses a cookie-free GoatCounter visit counter. Puzzle generation and the timer run on the device. The landing page does not include a form, a store link, or the visit counter.
 
 © Mossgate Puzzles

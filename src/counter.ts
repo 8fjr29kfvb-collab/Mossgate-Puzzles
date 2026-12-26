@@ -1,18 +1,17 @@
 /**
  * Cookie-free visit counter hook.
  *
- * Disabled. Mossgate Puzzles does not load analytics, ads, or other
- * third-party scripts.
+ * Enabled on the play page. Mossgate Puzzles loads GoatCounter's
+ * cookie-free count script and no ads or other third-party scripts.
  *
- * To enable GoatCounter later, set `enabled` to true and `src` to the
- * site count URL, for example "https://mossgate.goatcounter.com/count".
- * GoatCounter's count script does not use cookies. Nothing is injected
- * while `enabled` is false.
+ * `enabled` is true and `src` is the site count URL
+ * "https://mossgate.goatcounter.com/count".
+ * GoatCounter's count script does not use cookies.
  */
 export const visitCounter = {
-  enabled: false,
+  enabled: true,
   provider: 'goatcounter' as const,
-  src: '',
+  src: 'https://mossgate.goatcounter.com/count',
 };
 
 export function visitCounterScript(): { src: string; endpoint: string } | null {
